@@ -31,7 +31,9 @@ jobs:
         with:
           python-version: "3.14"
       # Pulls Home Assistant itself, so test_init.py runs the integration for real.
-      - run: pip install pytest-homeassistant-custom-component
+      # habluetooth 10 removed recover_adapter, which the test harness still
+      # mocks; pin below 10 until pytest-homeassistant-custom-component catches up.
+      - run: pip install pytest-homeassistant-custom-component "habluetooth<10"
       - run: pytest -q
 
   lint:
